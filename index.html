@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal tool for organising scholarship opportunities, deadlines and application progress.">
+  <title>Scholarship Application Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">PERSONAL ORGANISATION TOOL</p>
+    <h1>Scholarship Application Tracker</h1>
+    <p>Keep scholarship details, deadlines and application progress organised in one place.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Overview</h2>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <h3>Total opportunities</h3>
+          <p id="total-count">0</p>
+        </article>
+        <article class="summary-card">
+          <h3>Upcoming deadlines</h3>
+          <p id="upcoming-count">0</p>
+        </article>
+        <article class="summary-card">
+          <h3>Applications submitted</h3>
+          <p id="submitted-count">0</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Add a scholarship</h2>
+      <form id="scholarship-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="scholarship-name">Scholarship name *</label>
+            <input type="text" id="scholarship-name" name="scholarshipName" required maxlength="100">
+          </div>
+
+          <div class="form-field">
+            <label for="country">Country *</label>
+            <input type="text" id="country" name="country" required maxlength="60">
+          </div>
+
+          <div class="form-field">
+            <label for="university">University</label>
+            <input type="text" id="university" name="university" maxlength="100">
+          </div>
+
+          <div class="form-field">
+            <label for="programme">Degree or programme</label>
+            <input type="text" id="programme" name="programme" maxlength="100" placeholder="e.g. Bachelor's in Computer Science">
+          </div>
+
+          <div class="form-field">
+            <label for="deadline">Application deadline</label>
+            <input type="date" id="deadline" name="deadline">
+          </div>
+
+          <div class="form-field">
+            <label for="funding">Funding coverage</label>
+            <select id="funding" name="funding">
+              <option value="">Select coverage</option>
+              <option value="Fully funded">Fully funded</option>
+              <option value="Tuition and accommodation">Tuition and accommodation</option>
+              <option value="Tuition and stipend">Tuition and stipend</option>
+              <option value="Tuition only">Tuition only</option>
+              <option value="Partial funding">Partial funding</option>
+              <option value="Not confirmed">Not confirmed</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="status">Application status</label>
+            <select id="status" name="status">
+              <option value="Researching">Researching</option>
+              <option value="Preparing documents">Preparing documents</option>
+              <option value="Ready to apply">Ready to apply</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Awaiting result">Awaiting result</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="application-link">Official application link</label>
+            <input type="url" id="application-link" name="applicationLink" placeholder="https://">
+          </div>
+
+          <div class="form-field full-width">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Requirements, documents to prepare, or questions to verify"></textarea>
+          </div>
+        </div>
+
+        <button type="submit">Add opportunity</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="applications-heading">
+      <h2 id="applications-heading">My opportunities</h2>
+      <div class="filter-row">
+        <div class="form-field">
+          <label for="search">Search opportunities</label>
+          <input type="search" id="search" placeholder="Search by scholarship, country or university">
+        </div>
+        <div class="form-field">
+          <label for="status-filter">Filter by status</label>
+          <select id="status-filter">
+            <option value="all">All statuses</option>
+            <option value="Researching">Researching</option>
+            <option value="Preparing documents">Preparing documents</option>
+            <option value="Ready to apply">Ready to apply</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Awaiting result">Awaiting result</option>
+            <option value="Accepted">Accepted</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="deadline">Deadline (nearest first)</option>
+            <option value="newest">Newest added</option>
+            <option value="name">Name (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="application-list" aria-live="polite">
+        <li class="empty-state">Your saved scholarship opportunities will appear here.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Disclaimer</h2>
+    <p>This is a personal planning tool. Verify deadlines and funding details on official scholarship websites.</p>
+    <p>Do not store passport numbers, identity documents or other sensitive personal information in this tracker.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

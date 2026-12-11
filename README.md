@@ -2,6 +2,10 @@
 
 A simple, browser-based tool for organising scholarship opportunities, application deadlines, funding information and application progress.
 
+## Live Demo
+
+https://emaan-code.github.io/Scholarship-tracker/
+
 ## Overview
 
 The Scholarship Application Tracker lets you save scholarship details in one place and review them using search, filters and sorting. It is a beginner-level front-end project built with HTML, CSS and JavaScript.
